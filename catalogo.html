@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo - Carpintería Técnica</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f0e1;
+      color: #3e2f1c;
+    }
+
+    header {
+      background-color: #a0522d;
+      color: #fff8f0;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fff4e6;
+      padding: 12px 25px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      flex-wrap: wrap;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    nav a {
+      color: #3e2f1c;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #ff8c42;
+      color: #fff;
+    }
+
+    .carrito {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #ff8c42;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .carrito:hover { background-color: #d96f27; }
+
+    .buscador {
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    #buscar {
+      width: 80%;
+      max-width: 400px;
+      padding: 12px;
+      border: 2px solid #8B4513;
+      border-radius: 25px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .catalogo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+      padding: 20px;
+      justify-items: center;
+    }
+
+    .producto {
+      background-color: #fff4e6;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 250px;
+      text-align: center;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .producto:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .producto img { width: 100%; height: 180px; object-fit: cover; }
+
+    .producto h3 { margin: 15px 0 10px; color: #a0522d; font-size: 1.1em; }
+
+    .producto p { font-weight: bold; margin-bottom: 10px; }
+
+    .producto button {
+      margin-bottom: 15px;
+      padding: 10px 18px;
+      background-color: #ff8c42;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .producto button:hover { background-color: #d96f27; }
+
+    footer {
+      background-color: #a0522d;
+      color: #fff8f0;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    /* MODAL DEL CARRITO */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-contenido {
+      background-color: #fff8f0;
+      padding: 25px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .modal h2 { color: #a0522d; text-align: center; }
+
+    .modal table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .modal table, .modal th, .modal td {
+      border: 1px solid #ddd;
+    }
+
+    .modal th, .modal td {
+      padding: 8px;
+      text-align: center;
+    }
+
+    .botones {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .btn {
+      background-color: #ff8c42;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    .btn:hover { background-color: #d96f27; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Nuestro Catálogo</h1>
+    <p>Explorá los muebles y trabajos artesanales en madera</p>
+  </header>
+
+  <nav>
+    <div class="menu">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="login.html">Iniciar Sesión</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="register.html">Registrarse</a>
+    </div>
+    <div class="carrito" onclick="abrirCarrito()">🛒 <span id="resumenCarrito">0 productos - $0</span></div>
+  </nav>
+
+  <div class="buscador">
+    <input type="text" id="buscar" placeholder="🔍 Buscar producto..." onkeyup="filtrar()">
+  </div>
+
+  <section class="catalogo"></section>
+
+  <!-- MODAL DEL CARRITO -->
+  <div id="modalCarrito" class="modal">
+    <div class="modal-contenido">
+      <h2>🛒 Tu Carrito</h2>
+      <table id="tablaCarrito">
+        <tr><th>Producto</th><th>Precio</th><th>Cant.</th></tr>
+      </table>
+      <p id="totalCarrito" style="text-align:center; font-weight:bold; margin-top:10px;"></p>
+      <div class="botones">
+        <button class="btn" onclick="cerrarCarrito()">Cerrar</button>
+        <button class="btn" onclick="generarFacturaPDF()">Pagar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer><p id="copyright"></p></footer>
+
+  <script>
+    const productos = [
+      { nombre: "Mesa de Roble", precio: 45000, stock: 10, img: "mesa.png" },
+      { nombre: "Silla Artesanal", precio: 12000, stock: 5, img: "silla.png" },
+      { nombre: "Estante Flotante", precio: 8000, stock: 3, img: "estanteria.png" },
+      { nombre: "Marco", precio: 2300, stock: 15, img: "marcos.png" },
+      { nombre: "Placard", precio: 7900, stock: 8, img: "placard.jpg" },
+      { nombre: "Puerta", precio: 8900, stock: 4, img: "puerta.png" },
+      { nombre: "Escritorio", precio: 123000, stock: 2, img: "escritorio.png" },
+      { nombre: "Mesa para Dormitorio", precio: 14000, stock: 6, img: "mesadormitorio.png" },
+      { nombre: "Juego para Jardín", precio: 4000, stock: 7, img: "jardinn.png" },
+      { nombre: "Cocina a medida", precio: 90000, stock: 3, img: "cocina.jpg" },
+      { nombre: "Mueble de Pino", precio: 22000, stock: 9, img: "pino.png" },
+      { nombre: "Taburetes", precio: 1000, stock: 20, img: "taburetes.png" }
+    ];
+
+    let carrito = [];
+
+    function mostrarProductos() {
+      const contenedor = document.querySelector('.catalogo');
+      contenedor.innerHTML = "";
+      productos.forEach((p, i) => {
+        const div = document.createElement('div');
+        div.classList.add('producto');
+        div.innerHTML = `
+          <img src="${p.img}" alt="${p.nombre}">
+          <h3>${p.nombre}</h3>
+          <p>$${p.precio}</p>
+          <p>Stock: ${p.stock}</p>
+          <button onclick="agregarAlCarrito(${i})">Agregar al carrito</button>
+        `;
+        contenedor.appendChild(div);
+      });
+    }
+
+    function filtrar() {
+      const input = document.getElementById("buscar").value.toLowerCase();
+      const productosDiv = document.querySelectorAll(".producto");
+      productosDiv.forEach((div, index) => {
+        const nombre = productos[index].nombre.toLowerCase();
+        div.style.display = nombre.includes(input) ? "block" : "none";
+      });
+    }
+
+    function agregarAlCarrito(i) {
+      const p = productos[i];
+      if (p.stock > 0) {
+        const item = carrito.find(x => x.nombre === p.nombre);
+        if (item) item.cantidad++;
+        else carrito.push({ nombre: p.nombre, precio: p.precio, cantidad: 1 });
+        p.stock--;
+        actualizarResumenCarrito();
+        mostrarProductos();
+      } else alert('Lo siento, no hay más stock disponible.');
+    }
+
+    function actualizarResumenCarrito() {
+      let total = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+      let cant = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+      document.getElementById("resumenCarrito").textContent = `${cant} productos - $${total}`;
+    }
+
+    function abrirCarrito() {
+      const modal = document.getElementById("modalCarrito");
+      const tabla = document.getElementById("tablaCarrito");
+      tabla.innerHTML = "<tr><th>Producto</th><th>Precio</th><th>Cant.</th></tr>";
+      carrito.forEach(item => {
+        tabla.innerHTML += `<tr><td>${item.nombre}</td><td>$${item.precio}</td><td>${item.cantidad}</td></tr>`;
+      });
+      const total = carrito.reduce((acc, i) => acc + i.precio * i.cantidad, 0);
+      document.getElementById("totalCarrito").textContent = "Total: $" + total;
+      modal.style.display = "flex";
+    }
+
+    function cerrarCarrito() {
+      document.getElementById("modalCarrito").style.display = "none";
+    }
+
+    async function generarFacturaPDF() {
+      cerrarCarrito();
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      let y = 20;
+
+      doc.setFontSize(18);
+      doc.text("🧾 Carpintería Técnica", 20, y);
+      y += 10;
+      doc.setFontSize(12);
+      doc.text("Factura de compra", 20, y);
+      y += 10;
+      doc.text("Fecha: " + new Date().toLocaleString(), 20, y);
+      y += 10;
+
+      doc.text("Productos:", 20, y);
+      y += 10;
+
+      carrito.forEach(item => {
+        doc.text(`${item.nombre} x${item.cantidad}  -  $${item.precio * item.cantidad}`, 25, y);
+        y += 8;
+      });
+
+      const total = carrito.reduce((acc, i) => acc + i.precio * i.cantidad, 0);
+      y += 10;
+      doc.setFontSize(14);
+      doc.text(`Total a pagar: $${total}`, 20, y);
+
+      y += 15;
+      doc.setFontSize(12);
+      doc.text("Gracias por tu compra. ¡Te esperamos pronto!", 20, y);
+
+      doc.save("Factura_Carpinteria.pdf");
+
+      carrito = [];
+      actualizarResumenCarrito();
+    }
+
+    window.onload = mostrarProductos;
+    document.getElementById("copyright").textContent = `© Carpintería ${new Date().getFullYear()}`;
+  </script>
+</body>
+</html>

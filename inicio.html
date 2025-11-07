@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso - Carpintería Técnica</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f0e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      color: #a0522d;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #3e2f1c;
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+    }
+
+    .botones {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .botones a {
+      display: block;
+      text-decoration: none;
+      color: white;
+      background-color: #ff8c42;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .botones a:hover {
+      background-color: #d96f27;
+      transform: scale(1.03);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .sin-cuenta {
+      background-color: #8b5a2b;
+    }
+
+    .sin-cuenta:hover {
+      background-color: #704321;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      font-size: 0.9rem;
+      color: #3e2f1c;
+    }
+
+    @media (max-width: 500px) {
+      h1 { font-size: 2rem; }
+      .botones a { font-size: 0.95rem; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Carpintería Técnica</h1>
+  <p>Elegí cómo querés acceder</p>
+
+  <div class="botones">
+    <a href="login.html">🔑 Iniciar Sesión</a>
+    <a href="register.html">🪵 Crear Cuenta</a>
+    <a href="index.html" class="sin-cuenta">🚪 Acceder sin cuenta</a>
+  </div>
+
+  <footer>
+    <p id="copyright"></p>
+  </footer>
+
+  <script>
+    document.getElementById("copyright").textContent =
+      `© Carpintería ${new Date().getFullYear()}`;
+  </script>
+
+</body>
+</html>

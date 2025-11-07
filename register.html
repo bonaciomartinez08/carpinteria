@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro - Carpintería Técnica</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f0e1;
+    }
+
+    nav {
+      background-color: #a0522d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 8px 10px;
+      font-weight: bold;
+    }
+
+    nav a:hover { color: #ffd9b3; }
+
+    .menu-toggle { display: none; flex-direction: column; cursor: pointer; }
+    .menu-toggle span {
+      height: 3px;
+      width: 25px;
+      background: #fff;
+      margin: 4px 0;
+      border-radius: 2px;
+    }
+    .nav-links { display: flex; align-items: center; }
+
+    /* ===== Registro ===== */
+    .register-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+
+    .register-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .register-header h1 {
+      font-size: 2.2rem;
+      color: #a0522d;
+    }
+
+    .register-header p {
+      font-size: 1rem;
+      color: #3e2f1c;
+    }
+
+    .register-form {
+      background: #fff4e6;
+      padding: 30px 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .register-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .register-form input[type="text"],
+    .register-form input[type="email"],
+    .register-form input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #d2b48c;
+    }
+
+    .register-form button {
+      width: 100%;
+      padding: 12px;
+      background: #ff8c42;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .register-form button:hover {
+      background: #d96f27;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #fff4e6;
+      color: #3e2f1c;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    /* Cartel */
+    .exito {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(240,229,210,0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .exito.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .exito h1 {
+      font-size: 3rem;
+      color: #a0522d;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .register-header h1 { font-size: 1.8rem; }
+      .register-form { padding: 25px 20px; }
+      .exito h1 { font-size: 2.2rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="login.html">Iniciar Sesión</a>
+      <a href="register.html">Registrarse</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+  </nav>
+
+  <section class="register-section">
+    <div class="register-header">
+      <h1>Crear Cuenta</h1>
+      <p>Registrate para acceder a los servicios de Carpintería Técnica</p>
+    </div>
+
+    <form class="register-form" onsubmit="event.preventDefault(); registrarUsuario();">
+      <label for="nombre">Nombre completo:</label>
+      <input type="text" id="nombre" placeholder="Ej: Juan Pérez">
+
+      <label for="correo">Correo electrónico:</label>
+      <input type="email" id="correo" placeholder="Ej: juan@gmail.com">
+
+      <label for="usuario">Usuario:</label>
+      <input type="text" id="usuario" placeholder="Elija un nombre de usuario">
+
+      <label for="clave">Contraseña:</label>
+      <input type="password" id="clave" placeholder="Cree una contraseña">
+
+      <button type="submit">Registrarse</button>
+    </form>
+  </section>
+
+  <div class="exito" id="exito">
+    <h1>¡Registro exitoso!</h1>
+  </div>
+
+  <footer>
+    <p id="copyright"></p>
+  </footer>
+
+  <script>
+    const year = new Date().getFullYear();
+    document.getElementById("copyright").textContent = `© Carpintería ${year}`;
+
+    function registrarUsuario() {
+      const nombre = document.getElementById("nombre").value.trim();
+      const correo = document.getElementById("correo").value.trim();
+      const usuario = document.getElementById("usuario").value.trim();
+      const clave = document.getElementById("clave").value.trim();
+      const cartel = document.getElementById("exito");
+
+      if (!nombre || !correo || !usuario || !clave) {
+        alert("⚠️ Complete todos los campos");
+        return;
+      }
+
+      // Guarda el usuario en localStorage (solo para prueba local)
+      const userData = { nombre, correo, usuario, clave };
+      localStorage.setItem("usuarioRegistrado", JSON.stringify(userData));
+
+      cartel.classList.add("active");
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 2000);
+    }
+
+    // Menú hamburguesa
+    const toggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
